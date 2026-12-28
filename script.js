@@ -12,7 +12,7 @@ const plural = n => n === 1 ? "1 frame" : `${n} frames`;
 function meta(row, fr) {
   const bw = fr.filter(n => FRAMES[n][2] === "bw").length, col = fr.length - bw;
   const mix = [col && `${col} colour`, bw && `${bw} black & white`].filter(Boolean).join(", ");
-  return `${row.meta}. ${plural(fr.length)}: ${mix}.`;
+  return `${row.meta ? row.meta + ". " : ""}${plural(fr.length)}: ${mix}.`;
 }
 
 /* ── The index ── */
@@ -34,7 +34,7 @@ function panel(id) {
     ? `<ul class="items">${o.items.map(i => `<li><span>${i.href ? `<a href="${esc(i.href)}">${esc(i.title)}</a>` : esc(i.title)}</span><span>${esc(i.text || "")}</span><span>${esc(i.year || "")}</span></li>`).join("")}</ul>`
     : `<p class="panel__text">Nothing here yet.</p>`;
   const r = [...SERIES, ...SUBJECTS].find(x => x.id === id), fr = shown(r);
-  return `${r.text ? `<p class="panel__text">${esc(r.text)}</p>` : ""}${r.text ? `<p class="panel__meta">${esc(meta(r, fr))}</p>` : ""}
+  return `${r.text ? `<p class="panel__text">${esc(r.text)}</p>` : ""}${SERIES.includes(r) ? `<p class="panel__meta">${esc(meta(r, fr))}</p>` : ""}
     <div class="sheet">${fr.map((n, i) => {
       const [w, h, , alt] = FRAMES[n];
       return `<figure style="--r:${(w / h).toFixed(4)}"><button data-i="${i}"><img src="images/mid/${n}.jpg" width="${w}" height="${h}" alt="${esc(alt)}" loading="lazy" decoding="async"></button></figure>`;
