@@ -96,23 +96,18 @@ const FRAMES = {
    "meta" and "text" (the introduction) are optional. */
 const SERIES = [
   { id: "california", title: "California", meta: "2022–2023, mixed format",
-    text: "Coast and desert, a year apart, and it took me a while to see they belonged together. The Marin headlands, a shuttered market off the highway, hills that go gold about an hour before they go dark.",
     frames: "california-01 california-02 california-03 california-04 california-05 california-06 california-07 california-08 california-09 california-10 california-11 things-02 things-05 things-06" },
   { id: "newyork", title: "New York", meta: "2023–2026, mixed format, still open",
-    text: "The one series I haven’t finished and probably won’t. Benches on the East River, the park in October, the long walk home. Almost all of it in colour, which is not how I started.",
     frames: "newyork-01 newyork-02 newyork-03 newyork-04 newyork-05 newyork-06 newyork-07 newyork-08 newyork-09 people-01 people-02 people-03 people-04 people-05 people-06 people-07 people-08 places-01 places-08" },
   { id: "europe", title: "Paris / Berlin", meta: "2024, 6×6, roll 067415",
-    text: "Two cities that came back from the lab in the same batch, so I’ve never managed to separate them. Rooftops and crosswalks in the first. Treptower Park and the Plattenbauten in the second.",
     frames: "europe-01 europe-02 europe-03 europe-04 europe-05 europe-06 europe-07 europe-08 europe-09 europe-10 europe-11 europe-12 things-03" },
   { id: "portraits", title: "Portraits", meta: "2022–2025, mixed format",
-    text: "The people I keep photographing. A few of these were sittings. Most were not — a window, a bar sign, whatever light was already in the room and one frame to get it right.",
     frames: "portrait-01 portrait-02 portrait-03 portrait-04 portrait-05 portrait-06 portrait-07 portrait-08 portrait-09 portrait-10 portrait-11 portrait-12 portrait-13 portrait-14 portrait-15" },
   { id: "princeton", title: "Princeton",
     frames: "places-02 places-07 people-09" },
   { id: "seoul", title: "Seoul",
     frames: "seoul-01 seoul-02 places-06" },
   { id: "tokyo", title: "Tokyo", meta: "2023, mixed format",
-    text: "Shot over one December, mostly at night and mostly indoors — station corridors, apartment stairwells, a window that only worked after the lights went off. The walk up to Sensō-ji was the one thing I did in daylight.",
     frames: "tokyo-01 tokyo-03 tokyo-04 tokyo-05 tokyo-06 tokyo-07 tokyo-08 tokyo-09 tokyo-10 things-01 things-04 places-03 places-04 places-05 places-09" },
 ];
 
