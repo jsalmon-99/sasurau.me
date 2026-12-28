@@ -1,216 +1,64 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Your Name — Photography &amp; Writing</title>
-<meta name="description" content="Selected photography and writing.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jalen Salmon</title>
+<meta name="claude:search" content="A film photography portfolio set as an index of very large words, each followed by a strip of small photographs. Choosing a word circles it in red grease pencil and opens its photographs in place; a photograph opens full screen. The index can be sorted by subject (people, places, things) or series and filtered to colour or black and white.">
+<meta name="description" content="Jalen Salmon. Photographs on film, 2022–2026. 35mm and 6×6, colour and black and white. Tokyo, Paris, Berlin, California, New York.">
+<meta name="author" content="Jalen Salmon">
+<meta property="og:title" content="Jalen Salmon — Photographs on film">
+<meta property="og:description" content="Photographs on film, 2022–2026. 35mm and 6×6, colour and black and white.">
+<meta property="og:image" content="https://sasurau.me/images/portrait-01.jpg">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://sasurau.me/">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="preload" href="fonts/archivo.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="styles.css">
 </head>
 <body>
 
-<!-- Left rail: NERV-style vertical metadata -->
-<aside class="rail" aria-hidden="true">
-  <div class="rail__mark">NERV·01 / OBSERVATION</div>
-  <div class="rail__axis"></div>
-  <div class="rail__stamp" data-clock>T-00:00.00</div>
-</aside>
+<header class="top" id="top">
+  <h1><a href="#top" id="home">Jalen Salmon</a></h1>
+  <div class="pick" role="group" aria-label="Sort the index" id="sort">
+    <button data-v="subject" aria-pressed="true">Subject</button><span aria-hidden="true">/</span><button data-v="series" aria-pressed="false">Series</button>
+  </div>
+  <div class="pick" role="group" aria-label="Filter the photographs" id="tone">
+    <button data-v="all" aria-pressed="true">All</button><span aria-hidden="true">/</span><button data-v="colour" aria-pressed="false">Colour</button><span aria-hidden="true">/</span><button data-v="bw" aria-pressed="false">Black &amp; white</button>
+  </div>
+  <a class="top__contact" href="#contact">Contact</a>
+</header>
 
-<div class="shell">
+<main id="index"></main>
+<noscript><p class="plain">This index needs JavaScript. For prints or commissions, write to 18jsalmon@gmail.com.</p></noscript>
 
-  <!-- Header -->
-  <header class="nav">
-    <a class="nav__brand" href="index.html">
-      Your Name <em>— photography &amp; writing</em>
-    </a>
-    <nav class="nav__links" aria-label="Primary">
-      <a href="index.html" aria-current="page">Index</a>
-      <a href="photography.html">Photography</a>
-      <a href="writing.html">Writing</a>
-      <a href="about.html">About</a>
-      <button class="theme-toggle" data-theme-toggle type="button">NERV</button>
-    </nav>
-  </header>
+<footer id="contact">
+  <div class="cols">
+    <section>
+      <h2>The photographs</h2>
+      <p>On film, 2022&ndash;2026. 35mm and 6&times;6.</p>
+    </section>
+    <section>
+      <h2>Available for</h2>
+      <p>Portraits and editorial. Based in New York.</p>
+    </section>
+    <section>
+      <h2>Write to me</h2>
+      <p><a href="mailto:18jsalmon@gmail.com">18jsalmon@gmail.com</a></p>
+    </section>
+  </div>
+  <p class="end">&copy; 2026 Jalen Salmon</p>
+</footer>
 
-  <!-- Hero -->
-  <section class="hero">
-
-    <div class="hero__meta reveal reveal-1">
-      <span><b>FILE</b> 001 / OBS</span>
-      <span><b>MODE</b> A-17</span>
-      <span><b>LAT</b> 40.71N</span>
-      <span class="dot">● TRANSMITTING</span>
-      <span>VER 2026.04</span>
-    </div>
-
-    <h1 class="hero__title">
-      <span class="line display reveal reveal-2">A record of</span>
-      <span class="line display line--indent reveal reveal-3">light, <em>and</em></span>
-      <span class="line display reveal reveal-4">what it leaves.</span>
-
-      <span class="hero__aside" aria-hidden="true">
-        SECTION · 01 / 04 &nbsp;·&nbsp; <span>INDEX OPEN</span> &nbsp;·&nbsp; PHOTO &amp; TEXT
-      </span>
-    </h1>
-
-    <div class="hero__caption reveal reveal-5">
-      <p>
-        Photographs and short writing, kept together because they come from
-        the same looking. Work from the last several years — cities at dusk,
-        rooms with the lights off, the people I keep returning to.
-      </p>
-      <p style="font-family:var(--mono);font-size:11px;letter-spacing:.22em;text-transform:uppercase;color:var(--ink-3);line-height:2;">
-        Currently → <span style="color:var(--amber);">New York</span><br>
-        Recent      → Field notes, vol. III<br>
-        Contact     → <a href="about.html" style="text-decoration:underline;text-underline-offset:3px;">hello@yourdomain.com</a>
-      </p>
-    </div>
-  </section>
-
-  <!-- Featured photography -->
-  <section class="work">
-    <div class="work__head">
-      <h2 class="section-title">Selected <em style="font-style:italic;color:var(--ink-2);">photographs</em>, <br>2022 — present</h2>
-      <span class="eyebrow">§ 01 — SIX OF THIRTY-TWO &nbsp;·&nbsp; <a href="photography.html" style="color:var(--amber);">view all →</a></span>
-    </div>
-
-    <div class="grid">
-      <figure class="tile tile--a brackets">
-        <span class="br-bl"></span><span class="br-br"></span>
-        <div class="placeholder">PLATE · 01</div>
-        <figcaption class="tile__meta">
-          <span>UNTITLED (WINDOW)</span>
-          <span class="idx">01 / 32</span>
-        </figcaption>
-      </figure>
-
-      <figure class="tile tile--b">
-        <div class="placeholder">PLATE · 02</div>
-        <figcaption class="tile__meta">
-          <span>EAST RIVER</span>
-          <span class="idx">02 / 32</span>
-        </figcaption>
-      </figure>
-
-      <figure class="tile tile--c">
-        <div class="placeholder">PLATE · 03</div>
-        <figcaption class="tile__meta">
-          <span>ROOM, EVENING</span>
-          <span class="idx">03 / 32</span>
-        </figcaption>
-      </figure>
-
-      <figure class="tile tile--d">
-        <div class="placeholder">PLATE · 04</div>
-        <figcaption class="tile__meta">
-          <span>HIGHWAY, SOMEWHERE IN NJ</span>
-          <span class="idx">04 / 32</span>
-        </figcaption>
-      </figure>
-
-      <figure class="tile tile--e">
-        <div class="placeholder">PLATE · 05</div>
-        <figcaption class="tile__meta">
-          <span>M., PORTRAIT</span>
-          <span class="idx">05 / 32</span>
-        </figcaption>
-      </figure>
-
-      <figure class="tile tile--f">
-        <div class="placeholder">PLATE · 06</div>
-        <figcaption class="tile__meta">
-          <span>STAIRS, 4AM</span>
-          <span class="idx">06 / 32</span>
-        </figcaption>
-      </figure>
-    </div>
-  </section>
-
-  <!-- Writing teasers -->
-  <section class="writing-teasers">
-    <div class="work__head">
-      <h2 class="section-title">Field notes <em style="font-style:italic;color:var(--ink-2);">&amp;</em> essays</h2>
-      <span class="eyebrow">§ 02 — RECENT WRITING &nbsp;·&nbsp; <a href="writing.html" style="color:var(--amber);">archive →</a></span>
-    </div>
-
-    <div class="teasers">
-      <article class="teaser">
-        <span class="teaser__num">№ 014</span>
-        <div>
-          <h3 class="teaser__title">On walking the <em>same block</em> for a year</h3>
-          <p class="teaser__excerpt">
-            The difference, I came to think, isn't between knowing a place and
-            not knowing it; it's between looking once and looking repeatedly.
-            The block didn't change. I did.
-          </p>
-          <div class="teaser__foot">
-            <span>Essay · 9 min</span>
-            <span>March 2026</span>
-            <a href="writing.html">Read →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="teaser">
-        <span class="teaser__num">№ 013</span>
-        <div>
-          <h3 class="teaser__title">Notes from a <em>dark room</em></h3>
-          <p class="teaser__excerpt">
-            A practice log from six weeks of developing my own film. What I
-            broke, what I learned, and why I kept going back in.
-          </p>
-          <div class="teaser__foot">
-            <span>Field notes · 6 min</span>
-            <span>Feb 2026</span>
-            <a href="writing.html">Read →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="teaser">
-        <span class="teaser__num">№ 012</span>
-        <div>
-          <h3 class="teaser__title">The <em>quiet</em> image</h3>
-          <p class="teaser__excerpt">
-            An attempt to describe what I mean when I say a picture is quiet.
-            Not silent — quiet. There's a difference, and it matters.
-          </p>
-          <div class="teaser__foot">
-            <span>Essay · 12 min</span>
-            <span>Jan 2026</span>
-            <a href="writing.html">Read →</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="teaser">
-        <span class="teaser__num">№ 011</span>
-        <div>
-          <h3 class="teaser__title">A year in <em>borrowed rooms</em></h3>
-          <p class="teaser__excerpt">
-            Eleven months of sublets, what each one taught me about staying,
-            and the photographs I made when the lease was almost up.
-          </p>
-          <div class="teaser__foot">
-            <span>Essay · 14 min</span>
-            <span>Dec 2025</span>
-            <a href="writing.html">Read →</a>
-          </div>
-        </div>
-      </article>
-    </div>
-  </section>
-
-  <!-- Footer -->
-  <footer class="foot">
-    <span class="foot__left">© 2026 Your Name</span>
-    <span class="foot__center">— END OF TRANSMISSION —</span>
-    <span class="foot__right">
-      <a href="mailto:hello@yourdomain.com">hello@yourdomain.com</a>
-    </span>
-  </footer>
+<div class="lb" id="lb" role="dialog" aria-modal="true" aria-label="Photograph viewer" hidden>
+  <div class="lb__bar">
+    <span id="lbNum"></span>
+    <button id="lbPrev">Previous</button><button id="lbNext">Next</button><button id="lbClose">Close</button>
+  </div>
+  <div class="lb__stage" id="lbStage"><img id="lbImg" alt=""></div>
 </div>
 
+<script src="work.js"></script>
 <script src="script.js"></script>
 </body>
 </html>
