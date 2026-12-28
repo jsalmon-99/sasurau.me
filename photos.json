@@ -1,0 +1,782 @@
+{
+ "california-01": {
+  "id": "xmp.did:2ded49ce-d52c-4eb7-ac00-3524f7a57113",
+  "file": "008.jpg",
+  "size": [
+   2559,
+   2665
+  ],
+  "hash": "ad266a0e0be4339bcb32b8059f0930075c27b57b"
+ },
+ "california-02": {
+  "id": "xmp.did:7fa6be7b-fb2b-4bda-9938-4cf7866278e5",
+  "file": "Copy of 010.jpg",
+  "size": [
+   2667,
+   2727
+  ],
+  "hash": "f716c6d39e8bc6385a47b1d17520603a1c9a7a39"
+ },
+ "california-03": {
+  "id": "xmp.did:9cd327b5-9e67-40e1-bf19-cf6d591f38b4",
+  "file": "009.jpg",
+  "size": [
+   2872,
+   2906
+  ],
+  "hash": "d6c5d14f526c271055f114ffc18a4345032aaa9f",
+  "trim": [
+   0.0083,
+   0.02393,
+   0.00543,
+   0.00198
+  ]
+ },
+ "california-04": {
+  "id": "xmp.did:840bd70f-08a5-415c-a2fb-c67b97f21ce0",
+  "file": "005.jpg",
+  "size": [
+   2797,
+   2797
+  ],
+  "hash": "23dff86078f66c58e00668acb122cf2d5914c59a"
+ },
+ "california-05": {
+  "id": "xmp.did:888fd2c1-be32-4180-87d0-1e2d27c92f76",
+  "file": "img004 (1).jpg",
+  "size": [
+   1741,
+   1154
+  ],
+  "hash": "e8bd808fdfed526e1db3dcd27881c136e8a03b5b"
+ },
+ "california-06": {
+  "id": "xmp.did:8999a9cc-3fd9-48f7-a10d-55a0fa24d176",
+  "file": "img001.jpg",
+  "size": [
+   1551,
+   1108
+  ],
+  "hash": "05a3c33a767c9f725b183f03a15dcc1599bd615f"
+ },
+ "california-07": {
+  "id": "xmp.did:42744522-fa85-4967-8b2d-cce948b16c9e",
+  "file": "img025.jpg",
+  "size": [
+   1403,
+   1050
+  ],
+  "hash": "2bc998ca4932066fb2bd765bae727fbebdc2313c"
+ },
+ "california-08": {
+  "id": "xmp.did:3619beee-ee54-449c-aa89-3bad6302a74e",
+  "file": "img012.jpg",
+  "size": [
+   1747,
+   1142
+  ],
+  "hash": "daa3ace10e275baab6720e36ace0bb9b1318d316"
+ },
+ "california-09": {
+  "id": "xmp.did:3822eff5-91e8-447c-b7a1-b4f428abd7bf",
+  "file": "img016.jpg",
+  "size": [
+   1619,
+   1085
+  ],
+  "hash": "1e2f8bafab1767b10308439edb931f3c5442b446"
+ },
+ "california-10": {
+  "id": "xmp.did:35fb1575-f6b8-46ad-88cd-86ebc52750a1",
+  "file": "img017.jpg",
+  "size": [
+   1769,
+   1142
+  ],
+  "hash": "88c229bd57444c7c8e03a4d1671b6c332a6b2343",
+  "trim": [
+   0.0,
+   0.00756,
+   0.0,
+   0.0
+  ]
+ },
+ "california-11": {
+  "id": "xmp.did:676b2791-b42a-4ba0-811f-5402653c9dde",
+  "file": "003 (1).jpg",
+  "size": [
+   2558,
+   2604
+  ],
+  "hash": "b23144425374354505dfad8142307a3334dc3b31"
+ },
+ "europe-01": {
+  "id": "9A4C9045C25FA91C4ECC6EC460561C82",
+  "file": "67415_JSA_001_04.jpg",
+  "size": [
+   2184,
+   2206
+  ],
+  "hash": "4a169b9f510c1cd36a23c6f4d6e24bf90a993d42"
+ },
+ "europe-02": {
+  "id": "2DC548780BE8E263A17DB67E4E49A1C9",
+  "file": "67415_JSA_001_05.jpg",
+  "size": [
+   2582,
+   2569
+  ],
+  "hash": "c854ccfe15c8a0c48d7570b17f77df14935294d4"
+ },
+ "europe-03": {
+  "id": "FC39E054AE459E831C1E2444567E4A64",
+  "file": "67415_JSA_002_11.jpg",
+  "size": [
+   2450,
+   2450
+  ],
+  "hash": "66a7fdb9bf1df7b98e4263e855a50d45226d3918"
+ },
+ "europe-04": {
+  "id": "0B296D0BD67C9B9FD900F376C74BD276",
+  "file": "67415_JSA_003_07.jpg",
+  "size": [
+   2582,
+   2582
+  ],
+  "hash": "db22a0e9509f6e81fe647000a6e18dea549335ea"
+ },
+ "europe-05": {
+  "id": "16D466A9D6A5A5F22FAD47E0CE44EE7B",
+  "file": "67415_JSA_004_09.jpg",
+  "size": [
+   2373,
+   2373
+  ],
+  "hash": "7d7a134643819e18da0b3fa5f15e38657b76d47d"
+ },
+ "europe-06": {
+  "id": "A1C488D3AA148E1AEC320A72C06D333D",
+  "file": "67415_JSA_004_08.jpg",
+  "size": [
+   2429,
+   2429
+  ],
+  "hash": "22ce13ae65c6b87154cf115e17ea0ce56f8a0a5d"
+ },
+ "europe-07": {
+  "id": "0C942272C724187B0B2F47E385DEE782",
+  "file": "67415_JSA_004_03.jpg",
+  "size": [
+   1989,
+   2009
+  ],
+  "hash": "730387923674e6433a0faa19193a52f1597244a5"
+ },
+ "europe-08": {
+  "id": "60C6CB591EF1857083428B7E6367B8F6",
+  "file": "000073040005.jpg",
+  "size": [
+   2400,
+   3620
+  ],
+  "hash": "b563fb91fc1ab36cd81557ca1c51f7f594c07479"
+ },
+ "europe-09": {
+  "id": "DFDF404D7608CDE4BB1CB502FD2A84EB",
+  "file": "73040006.jpg",
+  "size": [
+   2903,
+   2900
+  ],
+  "hash": "23fa757b0681f4751c26830e9c7b7d65b9a4511b"
+ },
+ "europe-10": {
+  "id": "05F70AFBB7EDAE43168E23ED6F0B3BC6",
+  "file": "73040002.jpg",
+  "size": [
+   2702,
+   2702
+  ],
+  "hash": "3f2fea11c5e9d957c54206c918587a61c369d5c5"
+ },
+ "europe-11": {
+  "id": "244194B3898B65E8347FB54C0E105A08",
+  "file": "67415_JSA_001_10.jpg",
+  "size": [
+   2537,
+   2537
+  ],
+  "hash": "10c715565461858562337997016d7aad074c66b6"
+ },
+ "europe-12": {
+  "id": "763D8751B13AB62310BC44F283BC2861",
+  "file": "67415_JSA_002_09.jpg",
+  "size": [
+   2589,
+   2616
+  ],
+  "hash": "c95393fc9cb890483bf437f45a4e3d7693a5b04f",
+  "trim": [
+   0.0,
+   0.00391,
+   0.0,
+   0.0
+  ]
+ },
+ "newyork-01": {
+  "id": "C6518C4195E74411596231B23100159F",
+  "file": "93100_JSA_001_02.jpg",
+  "size": [
+   2651,
+   2651
+  ],
+  "hash": "bb08add8a994736d9b389b473e3e273a8df8c4b6"
+ },
+ "newyork-02": {
+  "id": "084F04F57488630DF6954EC526775D94",
+  "file": "75550_JSA_002_02.jpg",
+  "size": [
+   1562,
+   1562
+  ],
+  "hash": "7e71154d65712ece48f3664219ec4127252a1a4d"
+ },
+ "newyork-03": {
+  "id": "7C712E5576AD78F7F88AFD485CF0BA27",
+  "file": "83003_JSA_001_15.jpg",
+  "size": [
+   2171,
+   3275
+  ],
+  "hash": "05e40786bd54b27b479c1ea76211eac0ac40df1f"
+ },
+ "newyork-04": {
+  "id": "6F6D3733C1FE50BE4F042908EC6826C1",
+  "file": "103891_JSA_001_09.jpg",
+  "size": [
+   2554,
+   2514
+  ],
+  "hash": "531aa6415d6d0d86ef61f1cccb184c9857e74029"
+ },
+ "newyork-05": {
+  "id": "84F6ED93ACA18CB8FF9E4646BAE5D6A0",
+  "file": "57410_JSA_002_33.jpg",
+  "size": [
+   2309,
+   3275
+  ],
+  "hash": "45ea0bda4c40b53df9b34ccf1d74e61abe59f4b4"
+ },
+ "newyork-06": {
+  "id": "D02B787A5B0D9878C5B1DF20681C02F5",
+  "file": "91746_JSA_001_11.jpg",
+  "size": [
+   2399,
+   2427
+  ],
+  "hash": "2c159ac136a930b41259a12713f7ba6b2a390b62"
+ },
+ "newyork-07": {
+  "id": "E0938540399DF119509C8F636D92A491",
+  "file": "93703_JSA_002_09.jpg",
+  "size": [
+   2313,
+   2313
+  ],
+  "hash": "6f25b1c69e7e284f0afc8df488e713d0672a0197"
+ },
+ "newyork-08": {
+  "id": "79DE1F9E75B8CDC8D03636E6A1387AB3",
+  "file": "93703_JSA_001_10.jpg",
+  "size": [
+   2569,
+   2580
+  ],
+  "hash": "a1e14d95f22f2069294574ec958df7a41129e35a"
+ },
+ "newyork-09": {
+  "id": "3B8335DEE19CB910B2220750EB055F9D",
+  "file": "103891_JSA_001_07.jpg",
+  "size": [
+   2689,
+   2700
+  ],
+  "hash": "7dbe6a7853886aa6ef0525eb1958edf4127dc584",
+  "trim": [
+   0.0,
+   0.01074,
+   0.01079,
+   0.0
+  ]
+ },
+ "people-01": {
+  "id": "xmp.did:e329b9b9-a059-4133-b620-ff47adb86f78",
+  "file": "250723000015810005.jpg",
+  "size": [
+   4832,
+   4760
+  ],
+  "hash": "070cff1c63e3cf90de8f1fa40b9b4f38034d62ab"
+ },
+ "people-02": {
+  "id": "xmp.did:fa65427f-24eb-4e1c-81b1-3dc6e942ad80",
+  "file": "9747-10.jpg",
+  "size": [
+   4965,
+   5190
+  ],
+  "hash": "f0f3f0840bf8e23252c3fc27d8845c1a4b9646f6"
+ },
+ "people-03": {
+  "id": "150F5E26711A7DF08C73628D3DCDC20B",
+  "file": "67910_JSA_001_12.jpg",
+  "size": [
+   2171,
+   3275
+  ],
+  "hash": "da70476381054c11141644981d3cd3951f60d507"
+ },
+ "people-04": {
+  "id": "510F7404ED28EFFD5B0B8F58CA22C97B",
+  "file": "000081260019.jpg",
+  "size": [
+   3620,
+   2400
+  ],
+  "hash": "4c1b6054701bfd9f5eb8ef6d5352e9901589b48d"
+ },
+ "people-05": {
+  "id": "FD5A6BDEC3BBD220D0CB415A135A0AF7",
+  "file": "89249_JSA_001_02.jpg",
+  "size": [
+   2503,
+   2512
+  ],
+  "hash": "17afe0289f8c956331263fa463fa3d6a9f092888",
+  "trim": [
+   0.0,
+   0.00537,
+   0.0,
+   0.0
+  ]
+ },
+ "people-06": {
+  "id": "D09F96051DA6AD04BC34BEA25441525C",
+  "file": "110901_JSA_001_06.jpg",
+  "size": [
+   2689,
+   2700
+  ],
+  "hash": "018c1350710092eeb0909096ff65a5678eba820f"
+ },
+ "people-07": {
+  "id": "xmp.did:b2afb6e1-94bd-4e23-a298-f076f3691ac1",
+  "file": "113385_JSA_001_10.jpg",
+  "size": [
+   2654,
+   2668
+  ],
+  "hash": "4b6a3efdbcb96ba084815189a9e7618659a7b91a"
+ },
+ "people-08": {
+  "id": "xmp.did:60633258-1ce9-4498-a477-a33e6e3dbbd6",
+  "file": "113385_JSA_001_12.jpg",
+  "size": [
+   1921,
+   1983
+  ],
+  "hash": "92369a17ee09bcc302750198af8a7bde29cd2481"
+ },
+ "people-09": {
+  "id": "xmp.did:b1589f4f-7193-460c-b290-13b2849d5a37",
+  "file": "027.jpg",
+  "size": [
+   1128,
+   1750
+  ],
+  "hash": "3db5a746b0859b7f1e41ab4a84fbb8c1ec1bd4e3"
+ },
+ "places-01": {
+  "id": "xmp.did:689e4743-ec4b-44c4-9a92-8ad4bf74b3e8",
+  "file": "37510007.jpg",
+  "size": [
+   3089,
+   2048
+  ],
+  "hash": "889800b16d6baa4b46c73913b1fec22e022bcb3d"
+ },
+ "places-02": {
+  "id": "xmp.did:fc1f187d-8ca5-46b0-9e3d-37f9d376bb27",
+  "file": "Copy of International_Building_Fall.jpg",
+  "size": [
+   6514,
+   5144
+  ],
+  "hash": "66fb71ecb46c17630b9c0508a3ec76c8a02942ba"
+ },
+ "places-03": {
+  "id": "xmp.did:19088678-e6fc-4f31-a885-e24bd0f7ea65",
+  "file": "000034.jpg",
+  "size": [
+   2045,
+   1343
+  ],
+  "hash": "b133db7731d281f27ab59b9a009d9e5a5cb009c1"
+ },
+ "places-04": {
+  "id": "0AE709101DB8E5FCF20AD1D53872BF8C",
+  "file": "60837_JSA_002_03.jpg",
+  "size": [
+   2607,
+   2596
+  ],
+  "hash": "3ee8a8f304ce9e1050430e21355fb36adb5723fb"
+ },
+ "places-05": {
+  "id": "xmp.did:1bb78895-9ecc-4ce8-b8cd-1594495f7ad6",
+  "file": "60837_JSA_001_04.jpg",
+  "size": [
+   2587,
+   2576
+  ],
+  "hash": "dbe84e99e65d5ff8fd0fc7ee1a392e4f7cfd0ff2",
+  "trim": [
+   0.0,
+   0.01128,
+   0.0,
+   0.0
+  ]
+ },
+ "places-06": {
+  "id": "xmp.did:f4741b50-4ed2-4bce-b807-60a56c8132af",
+  "file": "Copy of img002.jpg",
+  "size": [
+   1770,
+   1128
+  ],
+  "hash": "778e7d31dc09b83f7b13763d21b6a6beb0a6ba4a"
+ },
+ "places-07": {
+  "id": "37EB39960148C4784B5860BD25CC51C2",
+  "file": "Copy of Jadwin_Terrace_1-Edit.jpg",
+  "size": [
+   5985,
+   4788
+  ],
+  "hash": "b707e50739fc35ad76c7f7515696ca93268fd450"
+ },
+ "places-08": {
+  "id": "1392CB7A48FDAD92D35475E7396C2D1B",
+  "file": "57410_JSA_002_31.jpg",
+  "size": [
+   2309,
+   3275
+  ],
+  "hash": "8979b71e5670887e6a2f15ce66ecf205a7b6edd8"
+ },
+ "places-09": {
+  "id": "A0A11EFF9BC26F2F6EBCD59F69F7D983",
+  "file": "60837_JSA_002_11.jpg",
+  "size": [
+   2552,
+   2542
+  ],
+  "hash": "93b6d6b2a1965773d36380931c9cc4a57aaafd10"
+ },
+ "portrait-01": {
+  "id": "DD2849C3E899E9CE7ACF2399657DBEC3",
+  "file": "58414_JSA_015.jpg",
+  "size": [
+   1849,
+   1849
+  ],
+  "hash": "209ed829bddfa02f1622d29388e1be694a4fb323"
+ },
+ "portrait-02": {
+  "id": "xmp.did:1378abd4-2426-497a-a890-7fa27e6d080e",
+  "file": "62702_JSA_001_03.jpg",
+  "size": [
+   2520,
+   2510
+  ],
+  "hash": "402f68d0d0248c8644c762e29cf8e3711459443e"
+ },
+ "portrait-03": {
+  "id": "75877F270E47D6A40DFA0750C1E5C56D",
+  "file": "58414_JSA_005.jpg",
+  "size": [
+   1260,
+   1594
+  ],
+  "hash": "a07b0d166bee856728dad1cdb8455157205434a9"
+ },
+ "portrait-04": {
+  "id": "3D53FA31F5E457686804906D5AACF281",
+  "file": "59869_JSA_001_10.jpg",
+  "size": [
+   2555,
+   2581
+  ],
+  "hash": "04d16720877ae7d2c3421a3a8048481a93b5ed71"
+ },
+ "portrait-05": {
+  "id": null,
+  "file": "58414_JSA_010.jpg",
+  "size": [
+   2048,
+   1619
+  ],
+  "hash": "ebf9c9077eb044f9b54963ff3287a937587b4e62"
+ },
+ "portrait-06": {
+  "id": null,
+  "file": "59449_JSA_001_14.jpg",
+  "size": [
+   1357,
+   2048
+  ],
+  "hash": "1e08f4c138b9d9ba7067e3f215272043cecefef2"
+ },
+ "portrait-07": {
+  "id": "xmp.did:a701853e-30ae-4fd5-9d63-668b356f4e1a",
+  "file": "62702_JSA_001_09.jpg",
+  "size": [
+   2543,
+   2532
+  ],
+  "hash": "3266a00679ad540f8a0fa6a185957c4721dce5b9"
+ },
+ "portrait-08": {
+  "id": "5FD6F56618B500004004E3BBF89A83F1",
+  "file": "000077780009.jpg",
+  "size": [
+   3620,
+   2400
+  ],
+  "hash": "5edb149cf009a1f3c408a4aa4857275491d4176e"
+ },
+ "portrait-09": {
+  "id": "xmp.did:fb174a72-474d-4b11-97ae-34510ea8aab9",
+  "file": "250723000015810003.jpg",
+  "size": [
+   4396,
+   4396
+  ],
+  "hash": "8637488f853d731e6cbff58f5918a498c44442c1"
+ },
+ "portrait-10": {
+  "id": "xmp.did:b1caf94c-b1e1-4dc8-9512-4a0c65478e0f",
+  "file": "Copy of 5_2023-022.jpg",
+  "size": [
+   1842,
+   1203
+  ],
+  "hash": "dcfa7f52b8a02f714b4da8d9ea70ed208c3dd09b"
+ },
+ "portrait-11": {
+  "id": "xmp.did:4ce09053-1256-4dee-ba8c-23b05214dce5",
+  "file": "Copy of 001.jpg",
+  "size": [
+   5388,
+   4190
+  ],
+  "hash": "af91b2af14ee0dff63e3a2972e6721f9a27c755d"
+ },
+ "portrait-12": {
+  "id": "xmp.did:95138dfd-2bfc-4252-8c6b-4b7367378ed0",
+  "file": "Copy of img019.jpg",
+  "size": [
+   1771,
+   1140
+  ],
+  "hash": "131ad2c4fcf4c0431037740f5bb05d2f8fe8750c"
+ },
+ "portrait-13": {
+  "id": "39D528E096EF2CFB62233FA50234B0ED",
+  "file": "75550_JSA_001_07.jpg",
+  "size": [
+   2381,
+   2380
+  ],
+  "hash": "3af475780709aedc6c409b3fc3a0b7605bf3c990"
+ },
+ "portrait-14": {
+  "id": "2B76D3C5CE08954E15E80025AA016851",
+  "file": "83003_JSA_001_07.jpg",
+  "size": [
+   2171,
+   3275
+  ],
+  "hash": "22403083731eb39e24aa66b56bcd1119a2f53e26"
+ },
+ "portrait-15": {
+  "id": "AFCD681C9EAD0F607F090AFE599615A2",
+  "file": "91746_JSA_001_08.jpg",
+  "size": [
+   2248,
+   2248
+  ],
+  "hash": "20233e3329300e5b59ba360dfa455a692db7bb2e"
+ },
+ "seoul-01": {
+  "id": "xmp.did:ac6fca1d-eb8a-41f3-ad94-bde396193145",
+  "file": "img004.jpg",
+  "size": [
+   1715,
+   1151
+  ],
+  "hash": "be93ca54949d39be7d81d5554e12761685e0845a"
+ },
+ "seoul-02": {
+  "id": "xmp.did:a81767b1-d3d8-45e1-905f-f0998855f09b",
+  "file": "img003.jpg",
+  "size": [
+   1654,
+   1139
+  ],
+  "hash": "f37269983e5804c7f25448d1abd01581ed54d606"
+ },
+ "things-01": {
+  "id": "xmp.did:c171f7fb-67a2-43bf-a092-212601047661",
+  "file": "000023.jpg",
+  "size": [
+   1535,
+   2338
+  ],
+  "hash": "4471f8b670257499c6f8e80fd772da3f9bd064a4"
+ },
+ "things-02": {
+  "id": "xmp.did:2913fe49-750a-4aac-af76-949eecf8f68d",
+  "file": "img007.jpg",
+  "size": [
+   1775,
+   1136
+  ],
+  "hash": "a6de34aef3763e68617964d26a68a5d238ecd7fc"
+ },
+ "things-03": {
+  "id": "20BE66030D2430488A69AF1D57FA874B",
+  "file": "67415_JSA_001_06.jpg",
+  "size": [
+   2394,
+   2418
+  ],
+  "hash": "5505acecc380b15704b91aa5242f4c8c0cc79e1f"
+ },
+ "things-04": {
+  "id": "xmp.did:899c86a3-23b5-4e26-80f3-e5737b8c20c3",
+  "file": "009.jpg",
+  "size": [
+   2211,
+   2218
+  ],
+  "hash": "41aeabf2c4e2acb864eb806d0f17e5531e3d1b1b"
+ },
+ "things-05": {
+  "id": "xmp.did:e124f304-7fc9-489f-a3eb-ee9416635d2c",
+  "file": "img002.jpg",
+  "size": [
+   1507,
+   994
+  ],
+  "hash": "ce0c42f6e5b82d0ae89995a455eaa2492e56fad6"
+ },
+ "things-06": {
+  "id": "uuid:faf5bdd5-ba3d-11da-ad31-d33d75182f1b",
+  "file": "5_2023-019_Cropped.jpg",
+  "size": [
+   850,
+   1167
+  ],
+  "hash": "0dfc6f2bba1ca555a8974975fa4b95e4cf1ac831",
+  "trim": [
+   0.00428,
+   0,
+   0,
+   0
+  ]
+ },
+ "tokyo-01": {
+  "id": "xmp.did:df92374f-2720-48a0-98fb-ac5436959e0c",
+  "file": "250723000015810011.jpg",
+  "size": [
+   4656,
+   4656
+  ],
+  "hash": "fc727cba87aeed1a3567bfc076dc685614163b4e"
+ },
+ "tokyo-03": {
+  "id": "xmp.did:53c0f6f9-4b9d-42a1-a1c0-ec115d4b89d1",
+  "file": "000036.jpg",
+  "size": [
+   1535,
+   2338
+  ],
+  "hash": "ffef49bdc02be1999c139075993dd41b49df99ad"
+ },
+ "tokyo-04": {
+  "id": "xmp.did:7a4f7fbd-62c7-4199-85e6-cc31d1311259",
+  "file": "000025.jpg",
+  "size": [
+   1535,
+   2338
+  ],
+  "hash": "65df812da9dd3dd4207e4651ad0ea74a1b4eb4f6"
+ },
+ "tokyo-05": {
+  "id": "xmp.did:4762e958-5379-4f1a-aaf1-a67c20466085",
+  "file": "000024.jpg",
+  "size": [
+   2079,
+   1365
+  ],
+  "hash": "f37b817a5d045f47a1f6cebad0d5718aa40f0bbc"
+ },
+ "tokyo-06": {
+  "id": "xmp.did:db050f95-569c-470b-90ec-a23e51d4de18",
+  "file": "000013.jpg",
+  "size": [
+   2338,
+   1535
+  ],
+  "hash": "f55953da3c26803aeaea01770c01a7f9c8a69fc5"
+ },
+ "tokyo-07": {
+  "id": "xmp.did:3501a281-a4f1-48b8-b3d3-8a29c948757a",
+  "file": "000018.jpg",
+  "size": [
+   2338,
+   1535
+  ],
+  "hash": "bc49917624911316ae1d9c8945711d2ad91da509"
+ },
+ "tokyo-08": {
+  "id": "xmp.did:5eef9572-983f-4842-8b9e-9e3a02739305",
+  "file": "000020.jpg",
+  "size": [
+   2338,
+   1535
+  ],
+  "hash": "fbf98b64301660d499dabf342aa332490a176c98"
+ },
+ "tokyo-09": {
+  "id": "CD4C38F9EBD7F5CBC81221959B19E5D7",
+  "file": "000022000012.jpg",
+  "size": [
+   3620,
+   2400
+  ],
+  "hash": "eaca159c2dba941495d43650b4004cd704a1fe8a"
+ },
+ "tokyo-10": {
+  "id": "xmp.did:29937e1a-699b-48ff-9548-88ac0494ef6c",
+  "file": "000028.jpg",
+  "size": [
+   1374,
+   2093
+  ],
+  "hash": "7da84efb08bfc872a35f060a8b035199311fded2"
+ }
+}

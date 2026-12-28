@@ -1,0 +1,327 @@
+#!/usr/bin/env python3
+"""Update the site from a Lightroom download.
+
+    ./update-photos                      newest lightroom-download zip in ~/Downloads
+    ./update-photos album.zip            a zip, or a folder of exported photos
+    ./update-photos --dry-run            say what would change, and change nothing
+
+A photo is recognised by the ID Lightroom stores in it, or else by its file name
+plus how it looks, so re-crops, edits and a new album order are all fine.
+photos.json remembers which photo is which.
+Nothing is ever removed unless you pass --remove.
+
+Needs Python 3.8+ and Pillow:  pip install Pillow
+"""
+import argparse, hashlib, io, json, re, subprocess, sys, zipfile
+from concurrent.futures import ThreadPoolExecutor
+from pathlib import Path
+
+try:
+    from PIL import Image, ImageOps, ImageStat
+except ImportError:
+    sys.exit("Pillow is missing. Run: pip install Pillow")
+
+Image.MAX_IMAGE_PIXELS = None
+ROOT = Path(__file__).resolve().parent
+WORK, BOOK = ROOT / "work.js", ROOT / "photos.json"
+FULL, MID, THUMB = 2400, 960, 180          # longest side, height, height
+KINDS = {".jpg", ".jpeg", ".png", ".tif", ".tiff"}
+
+
+# ── Reading the download ──
+
+def newest_zip():
+    found = sorted((Path.home() / "Downloads").glob("lightroom-download*.zip"), key=lambda p: p.stat().st_mtime)
+    if not found:
+        sys.exit("No lightroom-download zip in ~/Downloads. Give me a zip or a folder.")
+    return found[-1]
+
+
+def load(src):
+    """Yield (file name, function returning its bytes)."""
+    if src.is_dir():
+        return [(p.name, p.read_bytes) for p in sorted(src.rglob("*")) if p.suffix.lower() in KINDS]
+    z = zipfile.ZipFile(src)
+    names = [n for n in z.namelist() if Path(n).suffix.lower() in KINDS and "__MACOSX" not in n]
+    data = {n: z.read(n) for n in names}
+    return [(Path(n).name, lambda n=n: data[n]) for n in names]
+
+
+def plain(name):
+    """Lightroom numbers files by album position (12-img004.jpg). Drop the number."""
+    return re.sub(r"^\d+-", "", name)
+
+
+def look(im):
+    """A 24 x 24 grey sketch of the picture, evened out, to compare with another."""
+    px = list(im.convert("L").resize((24, 24), Image.LANCZOS).tobytes())
+    mean = sum(px) / len(px)
+    spread = (sum((v - mean) ** 2 for v in px) / len(px)) ** .5 or 1
+    return [(v - mean) / spread for v in px]
+
+
+def alike(a, b):
+    """1 is identical, 0 is unrelated."""
+    return sum(x * y for x, y in zip(a, b)) / len(a)
+
+
+def inspect(item):
+    name, read = item
+    im = Image.open(io.BytesIO(read()))
+    x = im.info.get("xmp") or b""
+    x = x.decode("utf-8", "ignore") if isinstance(x, bytes) else str(x)
+    m = re.search(r'xmpMM:OriginalDocumentID(?:="|>)([^"<]+)', x) or re.search(r'xmpMM:DocumentID(?:="|>)([^"<]+)', x)
+
+    def field(tag):
+        block = re.search(rf"<dc:{tag}>(.*?)</dc:{tag}>", x, re.S)
+        return re.findall(r"<rdf:li[^>]*>([^<]+)</rdf:li>", block[1]) if block else []
+
+    im = ImageOps.exif_transpose(im)
+    icc = im.info.get("icc_profile")
+    im = im.convert("RGB")
+    return dict(file=name, look=look(im), id=m and m[1], size=list(im.size), hash=hashlib.sha1(im.tobytes()).hexdigest(), read=read,
+                icc=icc, words=[k.strip().lower() for k in field("subject")], caption=(field("title") + field("description") + [""])[0])
+
+
+# ── Making the site's files ──
+
+def is_bw(im):
+    im = im.resize((120, 120)).convert("YCbCr")
+    s = ImageStat.Stat(im)
+    return s.stddev[1] + s.stddev[2] + abs(s.mean[1] - 128) + abs(s.mean[2] - 128) < 2
+
+
+def render(p, name, trim):
+    im = ImageOps.exif_transpose(Image.open(io.BytesIO(p["read"]()))).convert("RGB")
+    if trim:                                # fractions cut from top, bottom, left, right
+        (w, h), (t, b, l, r) = im.size, trim
+        im = im.crop((round(l * w), round(t * h), w - round(r * w), h - round(b * h)))
+    im.thumbnail((FULL, FULL), Image.LANCZOS)
+    keep = {"icc_profile": p["icc"]} if p["icc"] else {}
+    for folder, height, q in (("", None, 86), ("mid", MID, 82), ("thumb", THUMB, 80)):
+        out = im
+        if height and im.height > height:
+            out = im.resize((max(1, round(im.width * height / im.height)), height), Image.LANCZOS)
+        path = ROOT / "images" / folder / f"{name}.jpg"
+        path.parent.mkdir(parents=True, exist_ok=True)
+        out.save(path, "JPEG", quality=q, progressive=True, **keep)
+    return im.size, "bw" if is_bw(im) else "colour"
+
+
+# ── Editing work.js ──
+
+class Work:
+    def __init__(self):
+        self.s = WORK.read_text(encoding="utf-8")
+
+    def frames(self):
+        return re.findall(r'^  "([a-z]+-\d+)": \[', self.s, re.M)
+
+    def rows(self, block):
+        part = self.s[self.s.index(f"const {block} ="):]
+        part = part[:part.index("\n];")]
+        return dict(re.findall(r'id: "([^"]+)", title: "([^"]+)"', part))
+
+    def size(self, name, size, tone):
+        self.s, n = re.subn(rf'^(  "{name}": \[)\d+, \d+, "\w+"', rf'\g<1>{size[0]}, {size[1]}, "{tone}"', self.s, flags=re.M)
+        assert n == 1, name
+
+    def add(self, name, size, tone, alt):
+        i = self.s.index("\n};", self.s.index("const FRAMES"))
+        self.s = self.s[:i] + f'\n  "{name}": [{size[0]}, {size[1]}, "{tone}", {json.dumps(alt, ensure_ascii=False)}],' + self.s[i:]
+
+    def join(self, block, row, name):
+        i = self.s.index(f"const {block} =")
+        head, tail = self.s[:i], self.s[i:]
+        tail, n = re.subn(rf'(id: "{re.escape(row)}"[^}}]*?frames: "[^"]*)"', rf'\g<1> {name}"', tail, count=1)
+        assert n == 1, row
+        self.s = head + tail
+
+    def new_series(self, row, title):
+        i = self.s.index("\n];", self.s.index("const SERIES ="))
+        self.s = self.s[:i] + f'\n  {{ id: "{row}", title: {json.dumps(title, ensure_ascii=False)},\n    frames: "" }},' + self.s[i:]
+
+    def drop(self, name):
+        self.s = re.sub(rf'^  "{name}": \[.*\n', "", self.s, flags=re.M)
+        self.s = re.sub(r'(frames: ")([^"]*)"', lambda m: m[1] + " ".join(n for n in m[2].split() if n != name) + '"', self.s)
+
+    def save(self):
+        self.s = re.sub(r'(frames: ") +', r"\1", self.s)
+        have = set(self.frames())
+        used = set(" ".join(re.findall(r'frames: "([^"]*)"', self.s)).split())
+        assert used <= have, f"work.js lists photos that don't exist: {used - have}"
+        WORK.write_text(self.s, encoding="utf-8")
+
+
+# ── Asking about new photos ──
+
+def place(p, work):
+    """Which subject and series? Keywords in Lightroom answer first, then you do."""
+    subjects, series = work.rows("SUBJECTS"), work.rows("SERIES")
+    lookup = {k: i for i, t in series.items() for k in (i, t.lower())}
+    subject = next((w for w in p["words"] if w in subjects), None)
+    serie = next((lookup[w] for w in p["words"] if w in lookup), None)
+    title = None
+    if subject and serie:
+        return subject, serie, title, p["caption"] or f"Photograph from the series {series[serie]}."
+    if not sys.stdin.isatty():
+        return None
+    print(f"\nNew: {p['file']}  ({p['size'][0]} x {p['size'][1]})")
+    while subject not in subjects:
+        a = input(f"  Subject ({', '.join(subjects)}, or s to skip): ").strip().lower()
+        if a == "s":
+            return None
+        subject = next((k for k in subjects if a and k.startswith(a)), None) if a != "p" else None
+    while serie is None:
+        a = input(f"  Series ({', '.join(series)}, a new name, or Enter for none): ").strip()
+        if not a:
+            serie = ""
+        elif a.lower() in lookup:
+            serie = lookup[a.lower()]
+        elif input(f'  Make a new series called "{a}"? (y/n) ').strip().lower() == "y":
+            serie, title = re.sub(r"[^a-z0-9]+", "-", a.lower()).strip("-"), a
+    alt = p["caption"] or input("  What's in it? (one line, for screen readers) ").strip()
+    return subject, serie, title, alt or "Photograph."
+
+
+def sure(question, yes):
+    return yes or (sys.stdin.isatty() and input(question + " (y/n) ").strip().lower() == "y")
+
+
+def git(*a, check=True):
+    return subprocess.run(["git", "-C", str(ROOT), *a], check=check, text=True, capture_output=True)
+
+
+# ── The run ──
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("source", nargs="?", type=Path)
+    ap.add_argument("--dry-run", action="store_true", help="say what would change, and change nothing")
+    ap.add_argument("--remove", action="store_true", help="take photos off the site if they aren't in the download")
+    ap.add_argument("--no-push", action="store_true", help="update the files, but don't commit or push")
+    ap.add_argument("--yes", action="store_true", help="don't ask before pushing or removing")
+    o = ap.parse_args()
+
+    src = (o.source or newest_zip()).expanduser()
+    if not src.exists():
+        sys.exit(f"Can't find {src}")
+    if not o.dry_run and not o.no_push:
+        dirty = git("status", "--porcelain", "--", "work.js", "photos.json", "images").stdout.strip()
+        if dirty:
+            sys.exit("You have uncommitted changes to the photos or work.js. Commit them first:\n" + dirty)
+        r = git("pull", "--ff-only", check=False)
+        if r.returncode:
+            sys.exit("Couldn't get the latest version from GitHub:\n" + r.stderr.strip())
+
+    print(f"Reading {src.name} ...")
+    with ThreadPoolExecutor(4) as pool:
+        photos = list(pool.map(inspect, load(src)))
+    if not photos:
+        sys.exit("No photos in there.")
+    book, work = json.loads(BOOK.read_text(encoding="utf-8")), Work()
+    by_id = {v["id"]: n for n, v in book.items() if v["id"]}
+    by_file = {}
+    for n, v in book.items():
+        by_file.setdefault(v["file"], []).append(n)
+
+    changed, new, seen, same = [], [], set(), 0
+    known = {id(p): by_id[p["id"]] for p in photos if p["id"] in by_id and p["id"]}
+    for p in photos:
+        n = known.get(id(p))
+        if not n:                           # no ID, or a new one: same file name and the same picture
+            def score(x):
+                return alike(p["look"], look(Image.open(ROOT / "images" / "mid" / f"{x}.jpg")))
+            hits = [x for x in by_file.get(plain(p["file"]), []) if x not in seen and x not in known.values()]
+            best = max(hits, key=score, default=None)
+            n = best if best and score(best) > .5 else None
+        if not n:
+            new.append(p)
+        elif n not in seen:
+            seen.add(n)
+            if book[n]["hash"] == p["hash"]:
+                same += 1
+                book[n]["id"] = p["id"] or book[n]["id"]
+            else:
+                changed.append((n, p))
+    missing = [n for n in book if n not in seen]
+
+    # Lightroom on the web can hand out 2048 px copies. Don't swap good files for those.
+    if changed and max(max(p["size"]) for p in photos) <= 2048 < max(max(book[n]["size"]) for n in seen):
+        sys.exit("These are 2048 px copies, smaller than what the site was made from. "
+                 "Download the album again at full size. Nothing was changed.")
+
+    print(f"{same} unchanged, {len(changed)} edited, {len(new)} new, {len(missing)} not in this download")
+    for n, p in changed:
+        print(f"  edited   {n}")
+    for p in new:
+        print(f"  new      {p['file']}")
+    for n in missing:
+        print(f"  missing  {n}" + ("" if o.remove else "  (kept)"))
+    if o.dry_run:
+        return
+
+    done = []
+    for n, p in changed:
+        old = book[n]
+        trim = old.get("trim") if p["size"] == old["size"] else None
+        if old.get("trim") and not trim:
+            print(f"  {n}: you changed the crop, so I no longer trim its film border")
+        work.size(n, *render(p, n, trim))
+        book[n] = dict(id=p["id"] or old["id"], file=plain(p["file"]), size=p["size"], hash=p["hash"], **({"trim": trim} if trim else {}))
+    if changed:
+        done.append(f"{len(changed)} edited")
+
+    held, added = [], 0
+    for p in new:
+        where = place(p, work)
+        if not where:
+            held.append(p["file"])
+            continue
+        subject, serie, title, alt = where
+        taken = [int(x.split("-")[1]) for x in work.frames() if x.startswith(subject + "-")]
+        n = f"{subject}-{max(taken, default=0) + 1:02d}"
+        work.add(n, *render(p, n, None), alt)
+        work.join("SUBJECTS", subject, n)
+        if title and serie not in work.rows("SERIES"):
+            work.new_series(serie, title)
+        if serie:
+            work.join("SERIES", serie, n)
+        book[n] = dict(id=p["id"], file=plain(p["file"]), size=p["size"], hash=p["hash"])
+        added += 1
+        print(f"  added    {n}  from {p['file']}")
+    if added:
+        done.append(f"{added} new")
+
+    if o.remove and missing and sure(f"\nTake these {len(missing)} off the site: {', '.join(missing)}?", o.yes):
+        for n in missing:
+            work.drop(n)
+            del book[n]
+            for folder in ("", "mid", "thumb"):
+                (ROOT / "images" / folder / f"{n}.jpg").unlink(missing_ok=True)
+        done.append(f"{len(missing)} removed")
+
+    if held:
+        print("\nNot added, because I don't know where they go (run this in a terminal, or add keywords):")
+        print("\n".join("  " + f for f in held))
+    if not done:
+        print("The site is already up to date.")
+        return
+    work.save()
+    BOOK.write_text(json.dumps(book, indent=1, ensure_ascii=False) + "\n", encoding="utf-8")
+    message = "Photos: " + ", ".join(done)
+    if o.no_push or not sure(f"\n{message}. Commit and push?", o.yes):
+        print("Files updated, not pushed. Check them, then commit when you're ready.")
+        return
+    git("add", "--all", "--", "work.js", "photos.json", "images")
+    git("commit", "-m", message)
+    r = git("push", check=False)
+    print("Pushed. The site updates in a few minutes." if r.returncode == 0 else
+          "Committed, but the push failed. Run git push again later.\n" + r.stderr.strip())
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except KeyboardInterrupt:
+        sys.exit("\nStopped.")
