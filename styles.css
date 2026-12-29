@@ -49,6 +49,12 @@ button { font: inherit; color: inherit; background: none; border: 0; padding: 0;
   .row__btn:hover .loop .wipe { stroke-dashoffset: 0; transition: stroke-dashoffset .5s cubic-bezier(.45,.05,.4,1); }
 }
 
+/* ── The large photograph ── */
+.tail { display: grid; grid-template-columns: minmax(0, 1fr) auto; }
+.home { display: block; width: clamp(300px, 38vw, 640px); margin: 14px var(--gap) 0 0; cursor: zoom-in; }
+.home img { display: block; width: 100%; height: auto; background: #ececec; }
+.has-open .home { display: none; }
+
 /* ── An open row ── */
 .panel { padding: clamp(16px, 2vw, 28px) var(--gap) clamp(48px, 6vw, 88px); }
 .panel__text { font-size: clamp(20px, 2.1vw, 31px); line-height: 1.22; letter-spacing: -.015em; max-width: 36em; text-wrap: balance; }
@@ -88,6 +94,8 @@ footer { padding: 0 var(--gap) 20px; }
   #tone { justify-self: end; }
   .top a, .pick button { min-height: 44px; }
   .cols { grid-template-columns: minmax(0, 1fr); }
+  .tail { display: block; }
+  .home { width: calc(100% - 2 * var(--gap)); margin: 28px var(--gap) 0; }
   .items li { grid-template-columns: minmax(0, 1fr); }
   .lb__bar { flex-wrap: wrap; gap: 0 18px; }
   #lbNum { flex: 1; }

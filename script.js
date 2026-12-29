@@ -24,8 +24,16 @@ function draw() {
       <span class="word">${esc(r.title)}</span>
       <span class="strip">${fr.map(n => `<img src="images/thumb/${n}.jpg" width="${FRAMES[n][0]}" height="${FRAMES[n][1]}" alt="">`).join("")}</span>
     </button></h2></section>`;
-  }).join("") + OTHER.map(o => `<section class="row${o.items.length ? "" : " row--empty"}" id="${o.id}"><h2 style="font:inherit"><button class="row__btn" aria-expanded="false"><span class="word">${esc(o.title)}</span></button></h2></section>`).join("");
+  }).join("") + `<div class="tail"><div>` + OTHER.map(o => `<section class="row${o.items.length ? "" : " row--empty"}" id="${o.id}"><h2 style="font:inherit"><button class="row__btn" aria-expanded="false"><span class="word">${esc(o.title)}</span></button></h2></section>`).join("") + `</div>${home(rows)}</div>`;
   document.querySelectorAll(".row").forEach((el, i) => pencil(el.querySelector(".word"), i + 1));
+}
+
+/* The large photograph beside the last rows. It steps aside when a row is open. */
+function home(rows) {
+  const r = rows.find(r => shown(r).includes(HOME));
+  if (!r) return "";
+  const [w, h, , alt] = FRAMES[HOME];
+  return `<button class="home" data-row="${r.id}"><img src="images/mid/${HOME}.jpg" srcset="images/mid/${HOME}.jpg ${Math.round(w * Math.min(1, 960 / h))}w, images/${HOME}.jpg ${w}w" sizes="(max-width: 760px) 94vw, 38vw" width="${w}" height="${h}" alt="${esc(alt)}"></button>`;
 }
 
 function panel(id) {
@@ -50,6 +58,7 @@ function open(id, scroll = true) {
   }
   state.open = id;
   const el = id && $(id);
+  $("index").classList.toggle("has-open", !!el);
   if (!el) return;
   el.classList.add("open");
   el.querySelector(".row__btn").setAttribute("aria-expanded", "true");
@@ -62,6 +71,13 @@ const setHash = id => { try { history.replaceState(null, "", id ? "#" + id : loc
 $("index").addEventListener("click", e => {
   const frame = e.target.closest(".sheet button");
   if (frame) return view(+frame.dataset.i, frame);
+  const big = e.target.closest(".home");
+  if (big) {
+    const id = big.dataset.row, i = shown([...SERIES, ...SUBJECTS].find(r => r.id === id)).indexOf(HOME);
+    open(id);
+    setHash(id);
+    return view(i, $(id).querySelector(`.sheet button[data-i="${i}"]`));
+  }
   const btn = e.target.closest(".row__btn");
   if (!btn) return;
   const id = btn.closest(".row").id, next = state.open === id ? null : id;
