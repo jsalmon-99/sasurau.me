@@ -62,7 +62,7 @@ const FRAMES = {
   "seoul-01": [1715, 1151, "bw", "Seoul highway in black and white, running toward a tall tower in the haze."],
   "tokyo-03": [1535, 2338, "colour", "Five-storey pagoda at Sensō-ji against a bright sky."],
   "tokyo-04": [1535, 2338, "colour", "Exterior apartment stairwell in flat afternoon light."],
-  "tokyo-05": [2079, 1365, "colour", "The same stairwell, wider, in colour."],
+  "tokyo-05": [2079, 1365, "colour", "Tiled apartment stairwell in late sun, tree shadows on the wall."],
   "tokyo-06": [2338, 1535, "colour", "Dark empty room, daylight from the windows falling on the floor."],
   "tokyo-07": [2338, 1535, "colour", "Unlit interior with figures at distant tables."],
   "tokyo-08": [2338, 1535, "colour", "Silhouette at a window high above Tokyo, by day."],
