@@ -99,7 +99,7 @@ const FRAMES = {
    "meta" and "text" (the introduction) are optional. */
 const SERIES = [
   { id: "california", title: "California", meta: "2022–2023, mixed format",
-    frames: "california-01 california-08 california-10 california-11 things-02 things-05" },
+    frames: "california-01 california-08 california-09 california-10 california-11 things-02 things-05" },
   { id: "newyork", title: "New York", meta: "2023–2026, mixed format, still open",
     frames: "newyork-02 newyork-04 newyork-05 newyork-07 newyork-08 people-04 people-05 places-08" },
   { id: "europe", title: "Paris / Berlin", meta: "2024, 6×6, roll 067415",
@@ -120,7 +120,7 @@ const SUBJECTS = [
   { id: "people", title: "People",
     frames: "people-05 newyork-04 portrait-06 portrait-15 newyork-08 newyork-07 portrait-11 portrait-07 portrait-10 people-04 portrait-04 europe-03 portrait-03 portrait-08 europe-11 portrait-14 europe-09 california-08" },
   { id: "places", title: "Places",
-    frames: "california-01 tokyo-05 places-08 tokyo-08 tokyo-06 tokyo-09 places-06 seoul-01 seoul-02 europe-02 europe-07 europe-06 newyork-05 california-10 places-03" },
+    frames: "california-01 tokyo-05 places-08 tokyo-08 tokyo-06 tokyo-09 places-06 seoul-01 seoul-02 europe-02 europe-07 europe-06 newyork-05 california-10 california-09 places-03" },
   { id: "things", title: "Things",
     frames: "california-11 things-02 things-05 things-03 things-04 tokyo-10 newyork-02 europe-12" },
 ];
